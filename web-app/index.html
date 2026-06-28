@@ -1,1 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Scalable Web Application</title>
 
+    <style>
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial;
+            text-align:center;
+            margin-top:100px;
+        }
+
+        .card{
+            background:#1e293b;
+            width:600px;
+            margin:auto;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h1{
+            color:#38bdf8;
+        }
+
+        p{
+            font-size:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Scalable Web App on AWS</h1>
+
+<p>Running on Amazon EC2</p>
+
+<p>Network Load Balancer + Auto Scaling</p>
+
+<p>Instance ID:
+<span id="instance"></span>
+</p>
+
+</div>
+
+<script>
+
+fetch('/instance-id')
+.then(response => response.text())
+.then(data => {
+document.getElementById("instance").innerHTML=data;
+});
+
+</script>
+
+</body>
+</html>
